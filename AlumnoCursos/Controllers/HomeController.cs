@@ -15,14 +15,6 @@ namespace BibliotecaElSaber.Controllers
             return View();
         }
 
-        public ActionResult Dashboard()
-        {
-            if (Session["Usuario"] == null)
-            {
-                return RedirectToAction("Index");
-            }
-
-            return View();
-        }
+       
     }
 }

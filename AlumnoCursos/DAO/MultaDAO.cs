@@ -66,6 +66,23 @@ namespace BibliotecaElSaber.DAO
                 cmd.ExecuteNonQuery();
             }
         }
+        public decimal TotalPendiente()
+        {
+            decimal total = 0;
+
+            using (SqlConnection con = cn.ObtenerConexion())
+            {
+                string sql = "SELECT ISNULL(SUM(Monto),0) FROM Multas WHERE Estado='PENDIENTE'";
+
+                SqlCommand cmd = new SqlCommand(sql, con);
+
+                con.Open();
+
+                total = Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+
+            return total;
+        }
         public void Pagar(int id)
         {
             using (SqlConnection con = cn.ObtenerConexion())

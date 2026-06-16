@@ -21,11 +21,11 @@ namespace BibliotecaElSaber.Controllers
             if (usuario != null)
             {
                 Session["Usuario"] = usuario;
-                return RedirectToAction("Dashboard", "Home");
+                return RedirectToAction("Index", "Dashboard");
             }
 
             ViewBag.Error = "Usuario o contraseña incorrectos";
-            return View("Index");
+            return View();
         }
 
         public ActionResult Logout()
