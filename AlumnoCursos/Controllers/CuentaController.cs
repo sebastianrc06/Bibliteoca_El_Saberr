@@ -13,35 +13,27 @@ namespace BibliotecaElSaber.Controllers
 			return View();
 		}
 
-		[HttpPost]
-		public ActionResult Login(string correo,
-								 string password)
-		{
-			Usuario usuario =
-				dao.Login(correo, password);
+        [HttpPost]
+        public ActionResult Login(string correo, string password)
+        {
+            Usuario usuario = dao.Login(correo, password);
 
-			if (usuario != null)
-			{
-				Session["Usuario"] = usuario;
+            if (usuario != null)
+            {
+                Session["Usuario"] = usuario;
+                return RedirectToAction("Dashboard", "Home");
+            }
 
-				return RedirectToAction(
-					"Dashboard",
-					"Home");
-			}
+            ViewBag.Error = "Usuario o contraseña incorrectos";
+            return View("Index");
+        }
 
-			ViewBag.Error =
-				"Usuario o contraseña incorrectos";
+        public ActionResult Logout()
+        {
+            Session.Clear();
+            Session.Abandon();
 
-			return View();
-		}
-
-		public ActionResult Logout()
-		{
-			Session.Clear();
-
-			return RedirectToAction(
-				"Login",
-				"Cuenta");
-		}
-	}
+            return RedirectToAction("Index", "Home");
+        }
+    }
 }

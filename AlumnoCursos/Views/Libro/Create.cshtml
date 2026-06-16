@@ -8,14 +8,43 @@
 <div class="card shadow">
 
     <div class="card-header">
-        <h3>Registrar Libro</h3>
+        <h3>📚 Registrar Libro</h3>
     </div>
 
     <div class="card-body">
 
-        <p>
-            Total categorías: @ViewBag.TotalCategorias
-        </p>
+        <!-- ========================= -->
+        <!-- 🔍 BUSCADOR GOOGLE BOOKS -->
+        <!-- ========================= -->
+
+        <div class="alert alert-info">
+            🔍 Buscar libro desde Google Books (opcional)
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <input type="text" id="txtBuscar" class="form-control"
+                       placeholder="Buscar por título o autor..." />
+            </div>
+
+            <div class="col-md-4">
+                <button type="button" class="btn btn-primary" onclick="buscarLibros()">
+                    Buscar
+                </button>
+            </div>
+        </div>
+
+        <br />
+
+        <div id="resultados"></div>
+
+        <hr />
+
+        <!-- ========================= -->
+        <!-- FORMULARIO ORIGINAL -->
+        <!-- ========================= -->
+
+        <p>Total categorías: @ViewBag.TotalCategorias</p>
 
         @using (Html.BeginForm())
         {
@@ -23,20 +52,17 @@
 
                 <div class="col-md-4">
                     <label>Código</label>
-                    @Html.TextBoxFor(m => m.Codigo,
-                    new { @class = "form-control" })
+                    @Html.TextBoxFor(m => m.Codigo, new { @class = "form-control", id = "Codigo" })
                 </div>
 
                 <div class="col-md-4">
                     <label>ISBN</label>
-                    @Html.TextBoxFor(m => m.ISBN,
-                    new { @class = "form-control" })
+                    @Html.TextBoxFor(m => m.ISBN, new { @class = "form-control", id = "ISBN" })
                 </div>
 
                 <div class="col-md-4">
                     <label>Año Publicación</label>
-                    @Html.TextBoxFor(m => m.AnioPublicacion,
-                    new { @class = "form-control" })
+                    @Html.TextBoxFor(m => m.AnioPublicacion, new { @class = "form-control", id = "Anio" })
                 </div>
 
             </div>
@@ -44,75 +70,40 @@
             <br />
 
             <div class="mb-3">
-
                 <label>Título</label>
-
-                @Html.TextBoxFor(m => m.Titulo,
-                new { @class = "form-control" })
-
+                @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", id = "Titulo" })
             </div>
 
             <div class="mb-3">
-
                 <label>Autor</label>
-
-                @Html.TextBoxFor(m => m.Autor,
-                new { @class = "form-control" })
-
+                @Html.TextBoxFor(m => m.Autor, new { @class = "form-control", id = "Autor" })
             </div>
 
             <div class="mb-3">
-
                 <label>Editorial</label>
-
-                @Html.TextBoxFor(m => m.Editorial,
-                new { @class = "form-control" })
-
+                @Html.TextBoxFor(m => m.Editorial, new { @class = "form-control", id = "Editorial" })
             </div>
 
             <div class="row">
 
                 <div class="col-md-4">
-
                     <label>Ejemplares Totales</label>
-
-                    @Html.TextBoxFor(m => m.EjemplaresTotales,
-                    new { @class = "form-control" })
-
+                    @Html.TextBoxFor(m => m.EjemplaresTotales, new { @class = "form-control" })
                 </div>
 
                 <div class="col-md-4">
-
                     <label>Ejemplares Disponibles</label>
-
-                    @Html.TextBoxFor(m => m.EjemplaresDisponibles,
-                    new { @class = "form-control" })
-
+                    @Html.TextBoxFor(m => m.EjemplaresDisponibles, new { @class = "form-control" })
                 </div>
 
                 <div class="col-md-4">
-
                     <label>Categoría</label>
 
-                    <select name="IdCategoria"
-                            class="form-control">
-
-                        @if (ViewBag.Categorias != null)
+                    <select name="IdCategoria" class="form-control">
+                        @foreach (var c in ViewBag.Categorias)
                         {
-                            foreach (BibliotecaElSaber.Models.Categoria c in ViewBag.Categorias)
-                            {
-                                <option value="@c.IdCategoria">
-                                    @c.Nombre
-                                </option>
-                            }
+                            <option value="@c.IdCategoria">@c.Nombre</option>
                         }
-                        else
-                        {
-                            <option value="">
-                                No existen categorías
-                            </option>
-                        }
-
                     </select>
 
                 </div>
@@ -121,21 +112,62 @@
 
             <br />
 
-            <button type="submit"
-                    class="btn btn-success">
-
+            <button type="submit" class="btn btn-success">
                 Guardar
-
             </button>
 
             <a href="@Url.Action("Index","Libro")"
                class="btn btn-secondary">
-
                 Volver
-
             </a>
         }
 
     </div>
-
 </div>
+
+<!-- ========================= -->
+<!-- 🔥 SCRIPT GOOGLE BOOKS -->
+<!-- ========================= -->
+
+<script>
+
+    function buscarLibros() {
+
+        let q = document.getElementById("txtBuscar").value;
+
+        fetch('/Libro/Buscar?q=' + encodeURIComponent(q))
+            .then(r => r.json())
+            .then(data => {
+
+                let html = "";
+
+                data.forEach(l => {
+
+                    html += `
+                <div class="card mb-2 p-2">
+                    <b>${l.titulo ?? ''}</b><br>
+                    <small>${l.autores ?? ''}</small><br>
+                    <small>${l.editorial ?? ''}</small><br>
+
+                    <button type="button" class="btn btn-sm btn-primary"
+                        onclick='llenarLibro(${JSON.stringify(l)})'>
+                        Usar este libro
+                    </button>
+                </div>
+                `;
+                });
+
+                document.getElementById("resultados").innerHTML = html;
+            });
+    }
+
+    function llenarLibro(libro) {
+
+        document.getElementById("Titulo").value = libro.titulo ?? "";
+        document.getElementById("Autor").value = libro.autores ?? "";
+        document.getElementById("Editorial").value = libro.editorial ?? "";
+        document.getElementById("ISBN").value = libro.isbn ?? "";
+        document.getElementById("Anio").value = libro.anio ?? "";
+    }
+
+</script>

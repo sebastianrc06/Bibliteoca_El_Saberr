@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "Buscar Libros API";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Buscar libros en Google Books</h2>
+
+<input type="text" id="txtBuscar" class="form-control" placeholder="Escribe título o autor..." />
+
+<br />
+
+<button class="btn btn-primary" onclick="buscar()">Buscar</button>
+
+<hr />
+
+<div id="resultados"></div>
+
+<script>
+
+    function buscar() {
+
+        var q = document.getElementById("txtBuscar").value;
+
+        fetch('/Libro/Buscar?q=' + q)
+            .then(res => res.json())
+            .then(data => {
+
+                let html = "";
+
+                if (data.error) {
+                    document.getElementById("resultados").innerHTML = data.error;
+                    return;
+                }
+
+                data.forEach(b => {
+
+                    html += `
+                <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px">
+                    <h4>${b.titulo ?? ''}</h4>
+                    <p><b>Autor:</b> ${b.autores ?? ''}</p>
+                    <p><b>Editorial:</b> ${b.editorial ?? ''}</p>
+                    <a href="${b.link}" target="_blank">Ver libro</a>
+                    <br><br>
+
+                    <form method="post" action="/Libro/ImportarDesdeApi">
+                        <input type="hidden" name="Titulo" value="${b.titulo ?? ''}" />
+                        <input type="hidden" name="Autor" value="${b.autores ?? ''}" />
+                        <input type="hidden" name="Editorial" value="${b.editorial ?? ''}" />
+                        <button class="btn btn-success">Importar a mi sistema</button>
+                    </form>
+
+                </div>`;
+                });
+
+                document.getElementById("resultados").innerHTML = html;
+            });
+    }
+
+</script>
