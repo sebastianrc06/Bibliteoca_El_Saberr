@@ -16,9 +16,6 @@ namespace BibliotecaElSaber.Controllers
     {
         PrestamoDAO dao = new PrestamoDAO();
 
-        // =========================
-        // DASHBOARD
-        // =========================
         public ActionResult Prestamos(DateTime? desde, DateTime? hasta)
         {
             var lista = dao.Listar() ?? new List<Models.Prestamo>();
@@ -32,9 +29,6 @@ namespace BibliotecaElSaber.Controllers
             return View(lista);
         }
 
-        // =========================
-        // EXPORTAR EXCEL PRO
-        // =========================
         public ActionResult ExportarExcel()
         {
             var lista = dao.Listar();
@@ -68,9 +62,6 @@ namespace BibliotecaElSaber.Controllers
             return RedirectToAction("Prestamos");
         }
 
-        // =========================
-        // EXPORTAR PDF PRO (iTextSharp)
-        // =========================
         public ActionResult ExportarPDF()
         {
             var lista = dao.Listar();

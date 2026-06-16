@@ -16,7 +16,6 @@
 
         public string Telefono { get; set; }
 
-        // NUEVOS CAMPOS
         public string Carrera { get; set; }
 
         public string Ciclo { get; set; }

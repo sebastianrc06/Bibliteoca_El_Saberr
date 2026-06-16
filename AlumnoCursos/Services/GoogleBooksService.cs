@@ -13,7 +13,6 @@ namespace BibliotecaElSaber.Services
 
         public GoogleBooksService()
         {
-            // 🔥 LEER DESDE APPSETTINGS
             apiKey = ConfigurationManager.AppSettings["GoogleBooksApiKey"];
         }
 
@@ -39,7 +38,6 @@ namespace BibliotecaElSaber.Services
                     {
                         var volume = item["volumeInfo"];
 
-                        // 🔥 ISBN seguro
                         string isbn = "";
 
                         var ids = volume["industryIdentifiers"];
@@ -53,7 +51,6 @@ namespace BibliotecaElSaber.Services
                             }
                         }
 
-                        // 🔥 AÑO LIMPIO
                         string fecha = volume?["publishedDate"]?.ToString();
                         string anio = !string.IsNullOrEmpty(fecha) && fecha.Length >= 4
                             ? fecha.Substring(0, 4)
@@ -78,7 +75,6 @@ namespace BibliotecaElSaber.Services
             }
         }
 
-        // 🔥 QUERY INTELIGENTE
         private string PrepararQuery(string q)
         {
             if (string.IsNullOrWhiteSpace(q))

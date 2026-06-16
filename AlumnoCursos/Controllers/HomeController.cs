@@ -6,7 +6,6 @@ namespace BibliotecaElSaber.Controllers
     {
         public ActionResult Index()
         {
-            // si ya está logueado lo mandas al dashboard
             if (Session["Usuario"] != null)
             {
                 return RedirectToAction("Dashboard");

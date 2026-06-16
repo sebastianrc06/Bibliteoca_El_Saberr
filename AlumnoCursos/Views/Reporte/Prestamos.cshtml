@@ -1,7 +1,7 @@
 ﻿@model List<BibliotecaElSaber.Models.Prestamo>
 
 @{
-    ViewBag.Title = "Dashboard PRO";
+    ViewBag.Title = "Reportes";
 
     var lista = Model ?? new List<BibliotecaElSaber.Models.Prestamo>();
 
@@ -11,95 +11,164 @@
     var total = lista.Count;
 }
 
-<h2 style="font-weight:bold;">Reportes</h2>
+<style>
+    .kpi-card {
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        transition: .2s;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
 
-<!-- FILTROS -->
-<form method="get" style="margin-bottom:15px; display:flex; gap:10px;">
-    <input type="date" name="desde" class="form-control" />
-    <input type="date" name="hasta" class="form-control" />
-    <button class="btn btn-primary">Filtrar</button>
-</form>
+        .kpi-card:hover {
+            transform: translateY(-2px);
+        }
 
-<!-- BOTONES -->
-<div style="margin-bottom:20px;">
-    <a href="/Reporte/ExportarExcel" class="btn btn-success">📊 Excel</a>
-    <a href="/Reporte/ExportarPDF" class="btn btn-danger">📄 PDF</a>
+    .kpi-number {
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .kpi-title {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .chart-box {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        height: 260px;
+    }
+
+    canvas {
+        max-height: 220px !important;
+    }
+</style>
+
+<h3 class="fw-bold mb-3">📊 Reportes de Préstamos</h3>
+
+<!-- 🔥 EXPORT BUTTONS -->
+<div class="mb-3 d-flex gap-2">
+    <a href="@Url.Action("ExportarExcel", "Reporte")" class="btn btn-success btn-sm">
+        📊 Exportar Excel
+    </a>
+
+    <a href="@Url.Action("ExportarPDF", "Reporte")" class="btn btn-danger btn-sm">
+        📄 Exportar PDF
+    </a>
 </div>
 
 <!-- KPI CARDS -->
-<div style="display:flex; gap:15px; flex-wrap:wrap;">
+<div class="row g-3 mb-4">
 
-    <div class="card bg-primary text-white p-3" style="width:200px;">
-        <h5>Total</h5>
-        <h2>@total</h2>
+    <div class="col-md-3">
+        <div class="kpi-card bg-primary text-white">
+            <div class="kpi-title text-white-50">Total</div>
+            <div class="kpi-number">@total</div>
+        </div>
     </div>
 
-    <div class="card bg-warning p-3" style="width:200px;">
-        <h5>Activos</h5>
-        <h2>@activos</h2>
+    <div class="col-md-3">
+        <div class="kpi-card bg-warning">
+            <div class="kpi-title">Activos</div>
+            <div class="kpi-number">@activos</div>
+        </div>
     </div>
 
-    <div class="card bg-success text-white p-3" style="width:200px;">
-        <h5>Devueltos</h5>
-        <h2>@devueltos</h2>
+    <div class="col-md-3">
+        <div class="kpi-card bg-success text-white">
+            <div class="kpi-title text-white-50">Devueltos</div>
+            <div class="kpi-number">@devueltos</div>
+        </div>
     </div>
 
-    <div class="card bg-danger text-white p-3" style="width:200px;">
-        <h5>Vencidos</h5>
-        <h2>@vencidos</h2>
+    <div class="col-md-3">
+        <div class="kpi-card bg-danger text-white">
+            <div class="kpi-title text-white-50">Vencidos</div>
+            <div class="kpi-number">@vencidos</div>
+        </div>
     </div>
 
 </div>
 
-<!-- GRAFICO PRO -->
-<div style="margin-top:20px; background:white; padding:20px;">
-    <canvas id="chart"></canvas>
+<!-- CHART -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="chart-box">
+            <h6 class="fw-bold">📊 Estado de Préstamos</h6>
+            <canvas id="chart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="chart-box">
+            <h6 class="fw-bold">📈 Resumen</h6>
+            <p class="text-muted small mb-0">
+                Activos: @activos | Devueltos: @devueltos | Vencidos: @vencidos
+            </p>
+        </div>
+    </div>
 </div>
 
-<!-- TABLA PRO -->
-<table class="table table-hover table-bordered" style="margin-top:20px;">
-    <thead class="table-dark">
-        <tr>
-            <th>Código</th>
-            <th>Usuario</th>
-            <th>Préstamo</th>
-            <th>Vencimiento</th>
-            <th>Estado</th>
-        </tr>
-    </thead>
+<!-- TABLE -->
+<div class="card shadow-sm border-0">
+    <div class="card-body">
 
-    <tbody>
-        @foreach (var p in lista)
-        {
-            <tr>
-                <td>@p.CodigoPrestamo</td>
-                <td>@p.NombreUsuario</td>
-                <td>@p.FechaPrestamo.ToString("dd/MM/yyyy")</td>
-                <td>@p.FechaVencimiento.ToString("dd/MM/yyyy")</td>
-                <td>
-                    <span class="badge @(p.Estado == "Activo" ? "bg-warning" :
-                                         p.Estado == "Devuelto" ? "bg-success" : "bg-danger")">
-                        @p.Estado
-                    </span>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <h6 class="fw-bold mb-3">📋 Detalle de Préstamos</h6>
 
-<!-- CHART JS PRO -->
+        <table class="table table-hover table-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>CÓDIGO</th>
+                    <th>USUARIO</th>
+                    <th>PRÉSTAMO</th>
+                    <th>VENCIMIENTO</th>
+                    <th>ESTADO</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var p in lista)
+                {
+                    <tr>
+                        <td class="text-primary fw-bold">@p.CodigoPrestamo</td>
+                        <td>@p.NombreUsuario</td>
+                        <td>@p.FechaPrestamo.ToString("dd/MM/yyyy")</td>
+                        <td>@p.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <span class="badge rounded-pill
+                                @(p.Estado == "Activo" ? "bg-warning text-dark" :
+                                  p.Estado == "Devuelto" ? "bg-success" : "bg-danger")">
+                                @p.Estado
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<!-- CHART JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
     new Chart(document.getElementById('chart'), {
-        type: 'bar',
+        type: 'doughnut',
         data: {
             labels: ['Activos', 'Devueltos', 'Vencidos'],
             datasets: [{
-                label: 'Préstamos',
                 data: [@activos, @devueltos, @vencidos],
-                backgroundColor: ['#ffc107', '#28a745', '#dc3545']
+                backgroundColor: ['#ffc107', '#28a745', '#dc3545'],
+                borderWidth: 1
             }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 </script>

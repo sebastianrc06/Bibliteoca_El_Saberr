@@ -35,7 +35,6 @@ namespace BibliotecaElSaber.Controllers
             return View();
         }
 
-        // 🔥 ESTA ES TU API JSON
         public async Task<ActionResult> Buscar(string q)
         {
             if (string.IsNullOrWhiteSpace(q))
@@ -46,7 +45,6 @@ namespace BibliotecaElSaber.Controllers
             return Json(resultado, JsonRequestBehavior.AllowGet);
         }
 
-        // 🔥 IMPORTAR DESDE GOOGLE BOOKS
         [HttpPost]
         public ActionResult ImportarDesdeApi(Libro libro)
         {

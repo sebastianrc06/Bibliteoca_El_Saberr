@@ -38,16 +38,13 @@
 
 <div class="container-fluid">
 
-    <!-- HEADER -->
     <div class="mb-4">
         <h3 class="fw-bold mb-0">📊 Dashboard</h3>
         <small class="text-muted">Sistema de Gestión — Biblioteca Universitaria El Saber</small>
     </div>
 
-    <!-- KPI ROW -->
     <div class="row g-3">
 
-        <!-- LIBROS -->
         <div class="col-md-3">
             <div class="card kpi-card p-3">
                 <div class="d-flex justify-content-between">
@@ -61,7 +58,6 @@
             </div>
         </div>
 
-        <!-- DISPONIBLES -->
         <div class="col-md-3">
             <div class="card kpi-card p-3">
                 <div class="d-flex justify-content-between">
@@ -75,7 +71,6 @@
             </div>
         </div>
 
-        <!-- PRESTAMOS -->
         <div class="col-md-3">
             <div class="card kpi-card p-3">
                 <div class="d-flex justify-content-between">
@@ -89,7 +84,6 @@
             </div>
         </div>
 
-        <!-- USUARIOS -->
         <div class="col-md-3">
             <div class="card kpi-card p-3">
                 <div class="d-flex justify-content-between">
@@ -105,10 +99,8 @@
 
     </div>
 
-    <!-- GRÁFICOS -->
     <div class="row mt-4">
 
-        <!-- LINE CHART -->
         <div class="col-md-8">
             <div class="card p-4 shadow-sm">
                 <h5>📈 Préstamos y Devoluciones</h5>
@@ -116,7 +108,6 @@
             </div>
         </div>
 
-        <!-- MULTAS -->
         <div class="col-md-4">
             <div class="card p-4 shadow-sm">
                 <h5>💰 Multas</h5>
@@ -127,7 +118,6 @@
 
     </div>
 
-    <!-- TOP LIBROS -->
     <div class="row mt-4">
         <div class="col-md-12">
             <div class="card p-4 shadow-sm">
@@ -139,13 +129,11 @@
 
 </div>
 
-<!-- CHART JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
     const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 
-    // ================= LINE CHART =================
     new Chart(document.getElementById('lineChart'), {
         type: 'line',
         data: {
@@ -169,7 +157,6 @@
         }
     });
 
-    // ================= BAR CHART =================
     new Chart(document.getElementById('barChart'), {
         type: 'bar',
         data: {

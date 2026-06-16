@@ -12,18 +12,12 @@ namespace BibliotecaElSaber.Controllers
         DetallePrestamoDAO detalleDAO = new DetallePrestamoDAO();
         MultaDAO multaDAO = new MultaDAO();
 
-        // =========================
-        // LISTA DE PRÉSTAMOS
-        // =========================
         public ActionResult Index()
         {
             var lista = prestamoDAO.Listar();
             return View(lista);
         }
 
-        // =========================
-        // GET: Devolver
-        // =========================
         public ActionResult Devolver(int id)
         {
             var prestamo = prestamoDAO.ObtenerPorId(id);
@@ -34,9 +28,6 @@ namespace BibliotecaElSaber.Controllers
             return View(prestamo);
         }
 
-        // =========================
-        // POST: Devolver
-        // =========================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Devolver(int id, string estadoLibro)
@@ -46,17 +37,11 @@ namespace BibliotecaElSaber.Controllers
             if (prestamo == null)
                 return HttpNotFound();
 
-            // =========================
-            // 1. actualizar préstamo
-            // =========================
             prestamo.Estado = "Devuelto";
             prestamo.FechaDevolucion = DateTime.Now;
 
             prestamoDAO.Editar(prestamo);
 
-            // =========================
-            // 2. calcular multa
-            // =========================
             int diasRetraso = (DateTime.Now - prestamo.FechaVencimiento).Days;
 
             if (diasRetraso > 0)
@@ -74,9 +59,6 @@ namespace BibliotecaElSaber.Controllers
                 multaDAO.Registrar(multa);
             }
 
-            // =========================
-            // 3. devolver libros al stock
-            // =========================
             var detalles = detalleDAO.ListarPorPrestamo(id);
 
             foreach (var d in detalles)
@@ -87,7 +69,6 @@ namespace BibliotecaElSaber.Controllers
                 {
                     libro.EjemplaresDisponibles += d.Cantidad;
 
-                    // opcional: estado físico del libro
                     if (!string.IsNullOrEmpty(estadoLibro))
                     {
                         libro.EstadoTexto = estadoLibro;

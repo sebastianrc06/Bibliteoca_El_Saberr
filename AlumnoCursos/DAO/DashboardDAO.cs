@@ -15,35 +15,19 @@ namespace BibliotecaElSaber.DAO
         {
             var vm = new DashboardVM();
 
-            // =========================
-            // 📚 LIBROS
-            // =========================
             var libros = libroDAO.Listar();
 
             vm.TotalLibros = libros.Count;
             vm.LibrosDisponibles = libros.Sum(x => x.EjemplaresDisponibles);
             vm.LibrosPrestados = libros.Sum(x => x.EjemplaresTotales - x.EjemplaresDisponibles);
-
-            // =========================
-            // 👤 USUARIOS
-            // =========================
             vm.TotalUsuarios = usuarioDAO.Listar().Count;
 
-            // =========================
-            // 📦 PRÉSTAMOS (REALES)
-            // =========================
             var prestamos = prestamoDAO.Listar();
 
             vm.PrestamosActivos = prestamos.Count(x => x.Estado == "ACTIVO");
 
-            // =========================
-            // 💰 MULTAS (REALES)
-            // =========================
             vm.MultasPendientes = multaDAO.TotalPendiente();
 
-            // =========================
-            // 📊 GRÁFICOS DINÁMICOS
-            // =========================
             vm.PrestamosPorMes = ObtenerPrestamosPorMes(prestamos);
             vm.DevolucionesPorMes = ObtenerDevolucionesPorMes(prestamos);
 

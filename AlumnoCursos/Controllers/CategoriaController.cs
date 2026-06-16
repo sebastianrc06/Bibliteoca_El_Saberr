@@ -8,19 +8,16 @@ namespace BibliotecaElSaber.Controllers
     {
         CategoriaDAO dao = new CategoriaDAO();
 
-        // LISTAR
         public ActionResult Index()
         {
             return View(dao.Listar());
         }
 
-        // CREAR (GET)
         public ActionResult Create()
         {
             return View();
         }
 
-        // CREAR (POST)
         [HttpPost]
         public ActionResult Create(Categoria categoria)
         {
@@ -29,7 +26,6 @@ namespace BibliotecaElSaber.Controllers
             return RedirectToAction("Index");
         }
 
-        // EDITAR (GET)
         public ActionResult Edit(int id)
         {
             Categoria categoria = dao.ObtenerPorId(id);
@@ -37,7 +33,6 @@ namespace BibliotecaElSaber.Controllers
             return View(categoria);
         }
 
-        // EDITAR (POST)
         [HttpPost]
         public ActionResult Edit(Categoria categoria)
         {
@@ -46,7 +41,6 @@ namespace BibliotecaElSaber.Controllers
             return RedirectToAction("Index");
         }
 
-        // ELIMINAR
         public ActionResult Delete(int id)
         {
             dao.Eliminar(id);
