@@ -1,16 +1,16 @@
 ﻿@model List<BibliotecaElSaber.Models.Prestamo>
-
 @{
     ViewBag.Title = "Devoluciones";
 }
 
 <h2>Préstamos Pendientes de Devolución</h2>
 
-<table class="table table-bordered table-striped">
-    <thead>
+<table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
         <tr>
             <th>Código</th>
             <th>Usuario</th>
+            <th>Libro</th>
             <th>Fecha Préstamo</th>
             <th>Fecha Vencimiento</th>
             <th>Estado</th>
@@ -24,6 +24,9 @@
             <tr>
                 <td>@p.CodigoPrestamo</td>
                 <td>@p.NombreUsuario</td>
+
+                <td class="fw-bold">@p.TituloLibro</td>
+
                 <td>@p.FechaPrestamo.ToShortDateString()</td>
                 <td>@p.FechaVencimiento.ToShortDateString()</td>
                 <td>

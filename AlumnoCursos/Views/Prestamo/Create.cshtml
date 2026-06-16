@@ -1,7 +1,5 @@
 ﻿@model BibliotecaElSaber.Models.Prestamo
-
 @using BibliotecaElSaber.Models
-
 @{
     ViewBag.Title = "Nuevo Préstamo";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -21,29 +19,27 @@
         {
             <div class="row">
 
-                <div class="col-md-6">
-                    <label>Código Préstamo</label>
-
-                    @Html.TextBoxFor(x => x.CodigoPrestamo,
-                    new { @class = "form-control" })
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Código Préstamo</label>
+                    @Html.TextBoxFor(x => x.CodigoPrestamo, new { @class = "form-control" })
                 </div>
 
-                <div class="col-md-6">
-
-                    <label>Usuario</label>
-
-                    <select name="IdUsuario"
-                            class="form-control">
-
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Usuario</label>
+                    <select name="IdUsuario" class="form-control" required>
+                        <option value="">-- Seleccione un Usuario --</option>
                         @foreach (var u in usuarios)
                         {
                             <option value="@u.IdUsuario">
                                 @u.NombreCompleto
                             </option>
                         }
-
                     </select>
+                </div>
 
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Seleccionar Libro</label>
+                    @Html.DropDownList("IdLibro", (SelectList)ViewBag.Libros, "-- Seleccione un Libro --", new { @class = "form-control", @required = "required" })
                 </div>
 
             </div>
@@ -53,46 +49,22 @@
             <div class="row">
 
                 <div class="col-md-4">
-
-                    <label>Fecha Préstamo</label>
-
-                    @Html.TextBoxFor(x => x.FechaPrestamo,
-                    "{0:yyyy-MM-dd}",
-                    new
-                    {
-                        @class = "form-control",
-                        type = "date"
-                    })
-
+                    <label class="form-label fw-bold">Fecha Préstamo</label>
+                    @Html.TextBoxFor(x => x.FechaPrestamo, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
                 </div>
 
                 <div class="col-md-4">
-
-                    <label>Fecha Vencimiento</label>
-
-                    @Html.TextBoxFor(x => x.FechaVencimiento,
-                    "{0:yyyy-MM-dd}",
-                    new
-                    {
-                        @class = "form-control",
-                        type = "date"
-                    })
-
+                    <label class="form-label fw-bold">Fecha Vencimiento</label>
+                    @Html.TextBoxFor(x => x.FechaVencimiento, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
                 </div>
 
                 <div class="col-md-4">
-
-                    <label>Estado</label>
-
-                    <select name="Estado"
-                            class="form-control">
-
+                    <label class="form-label fw-bold">Estado</label>
+                    <select name="Estado" class="form-control">
                         <option value="Activo">Activo</option>
                         <option value="Vencido">Vencido</option>
                         <option value="Devuelto">Devuelto</option>
-
                     </select>
-
                 </div>
 
             </div>
@@ -100,28 +72,18 @@
             <br />
 
             <div class="mb-3">
-
-                <label>Observaciones</label>
-
-                @Html.TextAreaFor(x => x.Observaciones,
-                new
-                {
-                    @class = "form-control",
-                    rows = "3"
-                })
-
+                <label class="form-label fw-bold">Observaciones</label>
+                @Html.TextAreaFor(x => x.Observaciones, new { @class = "form-control", rows = "3" })
             </div>
 
             <button class="btn btn-success">
                 Guardar
             </button>
 
-            <a href="@Url.Action("Index")"
-               class="btn btn-secondary">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
                 Volver
             </a>
         }
 
     </div>
-
 </div>

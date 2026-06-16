@@ -1,5 +1,4 @@
 ﻿@model List<BibliotecaElSaber.Models.Prestamo>
-
 @{
     ViewBag.Title = "Préstamos";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -8,8 +7,7 @@
 <h2>Gestión de Préstamos</h2>
 
 <p>
-    <a href="@Url.Action("Create","Prestamo")"
-       class="btn btn-success">
+    <a href="@Url.Action("Create","Prestamo")" class="btn btn-success">
         Nuevo Préstamo
     </a>
 </p>
@@ -21,6 +19,7 @@
             <th>ID</th>
             <th>Código</th>
             <th>Usuario</th>
+            <th>Libro</th>
             <th>Fecha Préstamo</th>
             <th>Fecha Vencimiento</th>
             <th>Estado</th>
@@ -35,48 +34,38 @@
             foreach (var item in Model)
             {
                 <tr>
-
                     <td>@item.IdPrestamo</td>
-
                     <td>@item.CodigoPrestamo</td>
-
                     <td>@item.NombreUsuario</td>
 
+                    <td class="fw-semibold">@item.TituloLibro</td>
+
                     <td>@item.FechaPrestamo.ToShortDateString()</td>
-
                     <td>@item.FechaVencimiento.ToShortDateString()</td>
-
-                    <td>@item.Estado</td>
-
                     <td>
-
-                        <a href="@Url.Action("Edit","Prestamo",
-                        new { id = item.IdPrestamo })"
-                           class="btn btn-warning btn-sm">
+                        <span class="badge @(item.Estado == "Activo" ? "bg-success" : item.Estado == "Vencido" ? "bg-danger" : "bg-secondary")">
+                            @item.Estado
+                        </span>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Edit","Prestamo", new { id = item.IdPrestamo })" class="btn btn-warning btn-sm">
                             Editar
                         </a>
-
-                        <a href="@Url.Action("Delete","Prestamo",
-                        new { id = item.IdPrestamo })"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('¿Eliminar préstamo?')">
+                        <a href="@Url.Action("Delete","Prestamo", new { id = item.IdPrestamo })" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar préstamo?')">
                             Eliminar
                         </a>
-
                     </td>
-
                 </tr>
             }
         }
         else
         {
             <tr>
-                <td colspan="7" class="text-center">
+                <td colspan="8" class="text-center">
                     No existen préstamos registrados
                 </td>
             </tr>
         }
 
     </tbody>
-
 </table>

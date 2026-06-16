@@ -9,7 +9,6 @@ namespace BibliotecaElSaber.Controllers
     {
         PrestamoDAO prestamoDAO = new PrestamoDAO();
         LibroDAO libroDAO = new LibroDAO();
-        DetallePrestamoDAO detalleDAO = new DetallePrestamoDAO();
         MultaDAO multaDAO = new MultaDAO();
 
         public ActionResult Index()
@@ -39,10 +38,9 @@ namespace BibliotecaElSaber.Controllers
 
             prestamo.Estado = "Devuelto";
             prestamo.FechaDevolucion = DateTime.Now;
-
             prestamoDAO.Editar(prestamo);
 
-            int diasRetraso = (DateTime.Now - prestamo.FechaVencimiento).Days;
+            int diasRetraso = (DateTime.Today - prestamo.FechaVencimiento.Date).Days;
 
             if (diasRetraso > 0)
             {
@@ -59,26 +57,24 @@ namespace BibliotecaElSaber.Controllers
                 multaDAO.Registrar(multa);
             }
 
-            var detalles = detalleDAO.ListarPorPrestamo(id);
-
-            foreach (var d in detalles)
+            if (prestamo.IdLibro > 0)
             {
-                var libro = libroDAO.ObtenerPorId(d.IdLibro);
+                var libro = libroDAO.ObtenerPorId(prestamo.IdLibro);
 
                 if (libro != null)
                 {
-                    libro.EjemplaresDisponibles += d.Cantidad;
+                    libro.EjemplaresDisponibles += 1; 
 
                     if (!string.IsNullOrEmpty(estadoLibro))
                     {
-                        libro.EstadoTexto = estadoLibro;
+                        libro.EstadoTexto = estadoLibro; 
                     }
 
                     libroDAO.Editar(libro);
                 }
             }
 
-            return RedirectToAction("Index", "Prestamo");
+            return RedirectToAction("Index");
         }
     }
 }

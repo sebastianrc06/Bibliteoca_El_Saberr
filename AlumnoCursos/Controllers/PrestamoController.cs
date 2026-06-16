@@ -8,6 +8,7 @@ namespace BibliotecaElSaber.Controllers
     {
         PrestamoDAO dao = new PrestamoDAO();
         UsuarioDAO usuarioDAO = new UsuarioDAO();
+        LibroDAO libroDAO = new LibroDAO(); 
 
         public ActionResult Index()
         {
@@ -17,6 +18,7 @@ namespace BibliotecaElSaber.Controllers
         public ActionResult Create()
         {
             ViewBag.Usuarios = usuarioDAO.Listar();
+            ViewBag.Libros = new SelectList(libroDAO.Listar(), "IdLibro", "Titulo");
 
             return View();
         }
@@ -32,6 +34,7 @@ namespace BibliotecaElSaber.Controllers
         public ActionResult Edit(int id)
         {
             ViewBag.Usuarios = usuarioDAO.Listar();
+            ViewBag.Libros = new SelectList(libroDAO.Listar(), "IdLibro", "Titulo");
 
             return View(dao.ObtenerPorId(id));
         }

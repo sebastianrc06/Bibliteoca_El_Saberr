@@ -1,0 +1,112 @@
+﻿@model BibliotecaElSaber.Models.PerfilVM
+
+@{
+    ViewBag.Title = "Mi Perfil";
+}
+
+<div class="container-fluid p-4" style="background:#f8f9fa;">
+
+    <div class="card shadow-sm rounded-3 p-4 mb-4 d-flex flex-row align-items-center gap-3">
+
+        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+             style="width:80px;height:80px;font-size:28px;">
+            @Model.Usuario.Nombres.Substring(0, 1)
+        </div>
+
+        <div>
+            <h4 class="fw-bold mb-0">@Model.Usuario.NombreCompleto</h4>
+            <small class="text-muted">@Model.Usuario.NombreRol</small>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm p-3 mb-3">
+                <h6 class="fw-bold">Datos Personales</h6>
+                <small class="text-muted">CÓDIGO</small>
+                <div>@Model.Usuario.Codigo</div>
+
+                <small class="text-muted mt-2">CARGO</small>
+                <div>@Model.Usuario.NombreRol</div>
+
+                <small class="text-muted mt-2">ÁREA</small>
+                <div>@Model.Usuario.Carrera</div>
+
+                <small class="text-muted mt-2">FECHA INGRESO</small>
+                <div>@Model.Usuario.FechaRegistro.ToString("dd/MM/yyyy")</div>
+            </div>
+
+            <div class="card shadow-sm p-3 mb-3">
+                <h6 class="fw-bold">Contacto</h6>
+
+                <div><i class="bi bi-envelope"></i> @Model.Usuario.Correo</div>
+                <div><i class="bi bi-telephone"></i> @Model.Usuario.Telefono</div>
+            </div>
+
+            @if (Model.TieneMultas)
+            {
+                <div class="alert alert-danger">
+                    @Model.MultaDetalle
+                </div>
+            }
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm p-3 mb-3">
+                <h6 class="fw-bold">Libros Prestados</h6>
+
+                @foreach (var libro in Model.LibrosPrestados)
+                {
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <div>
+                            📘 @libro.Titulo
+                        </div>
+
+                        <span class="badge @(libro.Estado=="Activo" ? "bg-success" : "bg-danger")">
+                            @libro.Estado
+                        </span>
+                    </div>
+                }
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h6 class="fw-bold">Historial</h6>
+
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Libro</th>
+                            <th>Préstamo</th>
+                            <th>Devolución</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var h in Model.Historial)
+                        {
+                            <tr>
+                                <td class="text-primary">@h.CodigoPrestamo</td>
+                                <td>@h.Libro</td>
+                                <td>@h.FechaPrestamo.ToString("dd/MM/yyyy")</td>
+                                <td>@(h.FechaDevolucion?.ToString("dd/MM/yyyy") ?? "-")</td>
+                                <td>
+                                    <span class="badge bg-secondary">@h.Estado</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

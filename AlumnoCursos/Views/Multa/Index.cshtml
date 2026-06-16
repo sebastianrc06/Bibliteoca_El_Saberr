@@ -2,12 +2,12 @@
 
 <h2>Multas Registradas</h2>
 
-<table class="table table-bordered table-hover">
-
-    <thead>
+<table class="table table-bordered table-hover text-center align-middle">
+    <thead class="table-dark">
         <tr>
             <th>Código Multa</th>
             <th>Préstamo</th>
+            <th>Libro</th>
             <th>Días Retraso</th>
             <th>Monto</th>
             <th>Estado</th>
@@ -21,9 +21,12 @@
         {
             <tr>
                 <td>@m.CodigoMulta</td>
-                <td>@m.IdPrestamo</td>
+                <td class="fw-bold text-secondary">@m.CodigoPrestamo</td>
+
+                <td>@m.TituloLibro</td>
+
                 <td>@m.DiasRetraso días</td>
-                <td>S/ @m.Monto</td>
+                <td>S/ @m.Monto.ToString("N2")</td>
 
                 <td>
                     @if (m.Estado == "Pendiente")
@@ -52,12 +55,10 @@
                     }
                     else
                     {
-                        <span>✔ Cancelada</span>
+                        <span class="text-muted small">✔ Cancelada</span>
                     }
                 </td>
-
             </tr>
         }
     </tbody>
-
 </table>

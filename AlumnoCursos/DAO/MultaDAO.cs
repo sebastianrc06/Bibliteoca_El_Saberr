@@ -16,9 +16,10 @@ namespace BibliotecaElSaber.DAO
             using (SqlConnection con = cn.ObtenerConexion())
             {
                 string sql = @"
-                SELECT M.*, P.CodigoPrestamo
+                SELECT M.*, P.CodigoPrestamo, ISNULL(L.Titulo, 'Sin Especificar') AS TituloLibro
                 FROM Multas M
-                INNER JOIN Prestamos P ON M.IdPrestamo = P.IdPrestamo";
+                INNER JOIN Prestamos P ON M.IdPrestamo = P.IdPrestamo
+                LEFT JOIN Libros L ON P.Id_libro = L.IdLibro";
 
                 SqlCommand cmd = new SqlCommand(sql, con);
                 con.Open();
@@ -35,7 +36,10 @@ namespace BibliotecaElSaber.DAO
                         DiasRetraso = (int)dr["DiasRetraso"],
                         Monto = Convert.ToDecimal(dr["Monto"]),
                         Fecha = dr["Fecha"].ToString(),
-                        Estado = dr["Estado"].ToString()
+                        Estado = dr["Estado"].ToString(),
+
+                        CodigoPrestamo = dr["CodigoPrestamo"].ToString(),
+                        TituloLibro = dr["TituloLibro"].ToString()
                     });
                 }
             }
@@ -66,6 +70,7 @@ namespace BibliotecaElSaber.DAO
                 cmd.ExecuteNonQuery();
             }
         }
+
         public decimal TotalPendiente()
         {
             decimal total = 0;
@@ -73,24 +78,22 @@ namespace BibliotecaElSaber.DAO
             using (SqlConnection con = cn.ObtenerConexion())
             {
                 string sql = "SELECT ISNULL(SUM(Monto),0) FROM Multas WHERE Estado='PENDIENTE'";
-
                 SqlCommand cmd = new SqlCommand(sql, con);
-
                 con.Open();
-
                 total = Convert.ToDecimal(cmd.ExecuteScalar());
             }
 
             return total;
         }
+
         public void Pagar(int id)
         {
             using (SqlConnection con = cn.ObtenerConexion())
             {
                 string sql = @"
-        UPDATE Multas
-        SET Estado = 'Pagado'
-        WHERE IdMulta = @IdMulta";
+                UPDATE Multas
+                SET Estado = 'Pagado'
+                WHERE IdMulta = @IdMulta";
 
                 SqlCommand cmd = new SqlCommand(sql, con);
                 cmd.Parameters.AddWithValue("@IdMulta", id);

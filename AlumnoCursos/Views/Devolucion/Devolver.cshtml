@@ -1,12 +1,11 @@
 ﻿@model BibliotecaElSaber.Models.Prestamo
-
 @{
     ViewBag.Title = "Registrar Devolución";
 }
 
 <h2>Registrar Devolución</h2>
 
-<div class="card" style="padding:20px; border:1px solid #ccc; border-radius:10px; max-width:600px;">
+<div class="card" style="padding:20px; border:1px solid #ccc; border-radius:10px; max-width:600px; shadow">
 
     <form method="post" action="@Url.Action("Devolver", "Devolucion")">
 
@@ -18,6 +17,8 @@
 
         <p><b>Usuario:</b> @Model.NombreUsuario</p>
 
+        <p><b>Libro a Devolver:</b> <span class="font-weight-bold">@Model.TituloLibro</span></p>
+
         <p><b>Fecha Préstamo:</b> @Model.FechaPrestamo.ToShortDateString()</p>
 
         <p><b>Fecha Límite:</b> @Model.FechaVencimiento.ToShortDateString()</p>
@@ -25,7 +26,7 @@
         <hr />
 
         @{
-            var dias = (Model.FechaVencimiento - System.DateTime.Now).Days;
+            var dias = (Model.FechaVencimiento - System.DateTime.Today).Days;
         }
 
         @if (dias >= 0)
@@ -55,7 +56,7 @@
 
         <div style="display:flex; gap:10px;">
 
-            <a href="@Url.Action("Index", "Prestamo")" class="btn btn-secondary">
+            <a href="@Url.Action("Index", "Devolucion")" class="btn btn-secondary">
                 Cancelar
             </a>
 
@@ -66,5 +67,4 @@
         </div>
 
     </form>
-
 </div>

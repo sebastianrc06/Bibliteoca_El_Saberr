@@ -19,5 +19,8 @@ namespace BibliotecaElSaber.Models
         public string Fecha { get; set; }
 
         public DateTime FechaGeneracion { get; set; }
+
+        public string CodigoPrestamo { get; set; }
+        public string TituloLibro { get; set; }
     }
 }
