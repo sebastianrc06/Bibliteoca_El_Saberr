@@ -1,0 +1,137 @@
+﻿@model BibliotecaElSaber.Models.Libro
+
+@using BibliotecaElSaber.Models
+
+@{
+    ViewBag.Title = "Editar Libro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var categorias =
+        ViewBag.Categorias as List<Categoria>;
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h3>Editar Libro</h3>
+    </div>
+
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(x => x.IdLibro)
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Código</label>
+                    @Html.TextBoxFor(x => x.Codigo,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>ISBN</label>
+                    @Html.TextBoxFor(x => x.ISBN,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Año</label>
+                    @Html.TextBoxFor(x => x.AnioPublicacion,
+                    new { @class = "form-control" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="mb-3">
+
+                <label>Título</label>
+
+                @Html.TextBoxFor(x => x.Titulo,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Autor</label>
+
+                @Html.TextBoxFor(x => x.Autor,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Editorial</label>
+
+                @Html.TextBoxFor(x => x.Editorial,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <label>Ejemplares Totales</label>
+
+                    @Html.TextBoxFor(x => x.EjemplaresTotales,
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Ejemplares Disponibles</label>
+
+                    @Html.TextBoxFor(x => x.EjemplaresDisponibles,
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Categoría</label>
+
+                    <select name="IdCategoria"
+                            class="form-control">
+
+                        @foreach (var c in categorias)
+                        {
+                            <option value="@c.IdCategoria"
+                                    @(c.IdCategoria == Model.IdCategoria ? "selected" : "")>
+
+                                @c.Nombre
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <button class="btn btn-primary">
+
+                Actualizar
+
+            </button>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+
+                Volver
+
+            </a>
+        }
+
+    </div>
+
+</div>

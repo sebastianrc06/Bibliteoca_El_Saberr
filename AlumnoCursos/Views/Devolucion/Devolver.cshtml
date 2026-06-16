@@ -1,0 +1,70 @@
+﻿@model BibliotecaElSaber.Models.Prestamo
+
+@{
+    ViewBag.Title = "Registrar Devolución";
+}
+
+<h2>Registrar Devolución</h2>
+
+<div class="card" style="padding:20px; border:1px solid #ccc; border-radius:10px; max-width:600px;">
+
+    <form method="post" action="@Url.Action("Devolver", "Devolucion")">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.IdPrestamo" />
+
+        <p><b>Código de préstamo:</b> @Model.CodigoPrestamo</p>
+
+        <p><b>Usuario:</b> @Model.NombreUsuario</p>
+
+        <p><b>Fecha Préstamo:</b> @Model.FechaPrestamo.ToShortDateString()</p>
+
+        <p><b>Fecha Límite:</b> @Model.FechaVencimiento.ToShortDateString()</p>
+
+        <hr />
+
+        @{
+            var dias = (Model.FechaVencimiento - System.DateTime.Now).Days;
+        }
+
+        @if (dias >= 0)
+        {
+            <div style="color:green; font-weight:bold;">
+                ✔ Devolución a tiempo — Quedan @dias días
+            </div>
+        }
+        else
+        {
+            <div style="color:red; font-weight:bold;">
+                ⚠ Retraso de @Math.Abs(dias) días — Se generará multa
+            </div>
+        }
+
+        <hr />
+
+        <label><b>Estado del Libro</b></label>
+        <select name="estadoLibro" class="form-control">
+            <option value="Buen estado">Buen estado</option>
+            <option value="Estado regular">Estado regular</option>
+            <option value="Deteriorado">Deteriorado</option>
+            <option value="Extraviado">Extraviado</option>
+        </select>
+
+        <br />
+
+        <div style="display:flex; gap:10px;">
+
+            <a href="@Url.Action("Index", "Prestamo")" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                Confirmar Devolución
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

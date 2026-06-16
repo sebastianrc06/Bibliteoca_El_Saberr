@@ -1,0 +1,83 @@
+﻿@model List<BibliotecaElSaber.Models.Usuario>
+
+@{
+    ViewBag.Title = "Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Gestión de Usuarios</h2>
+
+<p>
+    <a href="@Url.Action("Create","Usuario")"
+       class="btn btn-success">
+        Nuevo Usuario
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre Completo</th>
+            <th>Correo</th>
+            <th>Carrera</th>
+            <th>Ciclo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.IdUsuario</td>
+
+                <td>@item.Codigo</td>
+
+                <td>@item.Nombres @item.Apellidos</td>
+
+                <td>@item.Correo</td>
+
+                <td>@item.Carrera</td>
+
+                <td>@item.Ciclo</td>
+
+                <td>@item.NombreRol</td>
+
+                <td>@item.Estado</td>
+
+                <td>
+
+                    <a href="@Url.Action("Edit","Usuario",
+                       new { id = item.IdUsuario })"
+                       class="btn btn-warning btn-sm">
+
+                        Editar
+
+                    </a>
+
+                    <a href="@Url.Action("Delete","Usuario",
+                       new { id = item.IdUsuario })"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar usuario?');">
+
+                        Eliminar
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

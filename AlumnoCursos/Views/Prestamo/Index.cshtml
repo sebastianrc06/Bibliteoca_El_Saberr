@@ -1,0 +1,82 @@
+﻿@model List<BibliotecaElSaber.Models.Prestamo>
+
+@{
+    ViewBag.Title = "Préstamos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Gestión de Préstamos</h2>
+
+<p>
+    <a href="@Url.Action("Create","Prestamo")"
+       class="btn btn-success">
+        Nuevo Préstamo
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Usuario</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Vencimiento</th>
+            <th>Estado</th>
+            <th width="180">Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.IdPrestamo</td>
+
+                    <td>@item.CodigoPrestamo</td>
+
+                    <td>@item.NombreUsuario</td>
+
+                    <td>@item.FechaPrestamo.ToShortDateString()</td>
+
+                    <td>@item.FechaVencimiento.ToShortDateString()</td>
+
+                    <td>@item.Estado</td>
+
+                    <td>
+
+                        <a href="@Url.Action("Edit","Prestamo",
+                        new { id = item.IdPrestamo })"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a href="@Url.Action("Delete","Prestamo",
+                        new { id = item.IdPrestamo })"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar préstamo?')">
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">
+                    No existen préstamos registrados
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

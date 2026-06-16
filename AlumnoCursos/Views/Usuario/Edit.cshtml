@@ -1,0 +1,139 @@
+﻿@model BibliotecaElSaber.Models.Usuario
+
+@{
+    ViewBag.Title = "Editar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h3>Editar Usuario</h3>
+    </div>
+
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(x => x.IdUsuario)
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Código</label>
+                    @Html.TextBoxFor(x => x.Codigo,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Nombres</label>
+                    @Html.TextBoxFor(x => x.Nombres,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Apellidos</label>
+                    @Html.TextBoxFor(x => x.Apellidos,
+                    new { @class = "form-control" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <label>Correo</label>
+                    @Html.TextBoxFor(x => x.Correo,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-6">
+                    <label>Teléfono</label>
+                    @Html.TextBoxFor(x => x.Telefono,
+                    new { @class = "form-control" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Carrera</label>
+                    @Html.TextBoxFor(x => x.Carrera,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Ciclo</label>
+                    @Html.TextBoxFor(x => x.Ciclo,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Rol</label>
+
+                    <select name="IdRol"
+                            class="form-control">
+
+                        <option value="1"
+                                @(Model.IdRol == 1 ? "selected" : "")>
+                            Administrador
+                        </option>
+
+                        <option value="2"
+                                @(Model.IdRol == 2 ? "selected" : "")>
+                            Bibliotecario
+                        </option>
+
+                        <option value="3"
+                                @(Model.IdRol == 3 ? "selected" : "")>
+                            Estudiante
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="mb-3">
+
+                <label>Estado</label>
+
+                <select name="Estado"
+                        class="form-control">
+
+                    <option value="Activo"
+                            @(Model.Estado == "Activo" ? "selected" : "")>
+                        Activo
+                    </option>
+
+                    <option value="Suspendido"
+                            @(Model.Estado == "Suspendido" ? "selected" : "")>
+                        Suspendido
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+                Actualizar
+            </button>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+                Volver
+            </a>
+        }
+
+    </div>
+
+</div>

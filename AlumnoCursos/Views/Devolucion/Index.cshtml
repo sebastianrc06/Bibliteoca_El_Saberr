@@ -1,0 +1,60 @@
+﻿@model List<BibliotecaElSaber.Models.Prestamo>
+
+@{
+    ViewBag.Title = "Devoluciones";
+}
+
+<h2>Préstamos Pendientes de Devolución</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Usuario</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Vencimiento</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.CodigoPrestamo</td>
+                <td>@p.NombreUsuario</td>
+                <td>@p.FechaPrestamo.ToShortDateString()</td>
+                <td>@p.FechaVencimiento.ToShortDateString()</td>
+                <td>
+                    @if (p.Estado == "Devuelto")
+                    {
+                        <span style="color:green;font-weight:bold;">Devuelto</span>
+                    }
+                    else if (p.Estado == "Vencido")
+                    {
+                        <span style="color:red;font-weight:bold;">Vencido</span>
+                    }
+                    else
+                    {
+                        <span style="color:orange;font-weight:bold;">Activo</span>
+                    }
+                </td>
+
+                <td>
+                    @if (p.Estado != "Devuelto")
+                    {
+                        <a class="btn btn-primary btn-sm"
+                           href="@Url.Action("Devolver", "Devolucion", new { id = p.IdPrestamo })">
+                            Devolver
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin acción</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

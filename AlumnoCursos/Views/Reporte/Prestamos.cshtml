@@ -1,0 +1,105 @@
+﻿@model List<BibliotecaElSaber.Models.Prestamo>
+
+@{
+    ViewBag.Title = "Dashboard PRO";
+
+    var lista = Model ?? new List<BibliotecaElSaber.Models.Prestamo>();
+
+    var activos = lista.Count(x => x.Estado == "Activo");
+    var devueltos = lista.Count(x => x.Estado == "Devuelto");
+    var vencidos = lista.Count(x => x.Estado == "Vencido");
+    var total = lista.Count;
+}
+
+<h2 style="font-weight:bold;">Reportes</h2>
+
+<!-- FILTROS -->
+<form method="get" style="margin-bottom:15px; display:flex; gap:10px;">
+    <input type="date" name="desde" class="form-control" />
+    <input type="date" name="hasta" class="form-control" />
+    <button class="btn btn-primary">Filtrar</button>
+</form>
+
+<!-- BOTONES -->
+<div style="margin-bottom:20px;">
+    <a href="/Reporte/ExportarExcel" class="btn btn-success">📊 Excel</a>
+    <a href="/Reporte/ExportarPDF" class="btn btn-danger">📄 PDF</a>
+</div>
+
+<!-- KPI CARDS -->
+<div style="display:flex; gap:15px; flex-wrap:wrap;">
+
+    <div class="card bg-primary text-white p-3" style="width:200px;">
+        <h5>Total</h5>
+        <h2>@total</h2>
+    </div>
+
+    <div class="card bg-warning p-3" style="width:200px;">
+        <h5>Activos</h5>
+        <h2>@activos</h2>
+    </div>
+
+    <div class="card bg-success text-white p-3" style="width:200px;">
+        <h5>Devueltos</h5>
+        <h2>@devueltos</h2>
+    </div>
+
+    <div class="card bg-danger text-white p-3" style="width:200px;">
+        <h5>Vencidos</h5>
+        <h2>@vencidos</h2>
+    </div>
+
+</div>
+
+<!-- GRAFICO PRO -->
+<div style="margin-top:20px; background:white; padding:20px;">
+    <canvas id="chart"></canvas>
+</div>
+
+<!-- TABLA PRO -->
+<table class="table table-hover table-bordered" style="margin-top:20px;">
+    <thead class="table-dark">
+        <tr>
+            <th>Código</th>
+            <th>Usuario</th>
+            <th>Préstamo</th>
+            <th>Vencimiento</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in lista)
+        {
+            <tr>
+                <td>@p.CodigoPrestamo</td>
+                <td>@p.NombreUsuario</td>
+                <td>@p.FechaPrestamo.ToString("dd/MM/yyyy")</td>
+                <td>@p.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <span class="badge @(p.Estado == "Activo" ? "bg-warning" :
+                                         p.Estado == "Devuelto" ? "bg-success" : "bg-danger")">
+                        @p.Estado
+                    </span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- CHART JS PRO -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('chart'), {
+        type: 'bar',
+        data: {
+            labels: ['Activos', 'Devueltos', 'Vencidos'],
+            datasets: [{
+                label: 'Préstamos',
+                data: [@activos, @devueltos, @vencidos],
+                backgroundColor: ['#ffc107', '#28a745', '#dc3545']
+            }]
+        }
+    });
+</script>

@@ -1,0 +1,143 @@
+﻿@model BibliotecaElSaber.Models.Prestamo
+
+@using BibliotecaElSaber.Models
+
+@{
+    ViewBag.Title = "Editar Préstamo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var usuarios = ViewBag.Usuarios as List<Usuario>;
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h3>Editar Préstamo</h3>
+    </div>
+
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(x => x.IdPrestamo)
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label>Código Préstamo</label>
+
+                    @Html.TextBoxFor(x => x.CodigoPrestamo,
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label>Usuario</label>
+
+                    <select name="IdUsuario"
+                            class="form-control">
+
+                        @foreach (var u in usuarios)
+                        {
+                            <option value="@u.IdUsuario"
+                                    @(u.IdUsuario == Model.IdUsuario ? "selected" : "")>
+                                @u.NombreCompleto
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <label>Fecha Préstamo</label>
+
+                    @Html.TextBoxFor(x => x.FechaPrestamo,
+                    "{0:yyyy-MM-dd}",
+                    new
+                    {
+                        @class = "form-control",
+                        type = "date"
+                    })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Fecha Vencimiento</label>
+
+                    @Html.TextBoxFor(x => x.FechaVencimiento,
+                    "{0:yyyy-MM-dd}",
+                    new
+                    {
+                        @class = "form-control",
+                        type = "date"
+                    })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Estado</label>
+
+                    <select name="Estado"
+                            class="form-control">
+
+                        <option value="Activo"
+                                @(Model.Estado == "Activo" ? "selected" : "")>
+                            Activo
+                        </option>
+
+                        <option value="Vencido"
+                                @(Model.Estado == "Vencido" ? "selected" : "")>
+                            Vencido
+                        </option>
+
+                        <option value="Devuelto"
+                                @(Model.Estado == "Devuelto" ? "selected" : "")>
+                            Devuelto
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="mb-3">
+
+                <label>Observaciones</label>
+
+                @Html.TextAreaFor(x => x.Observaciones,
+                new
+                {
+                    @class = "form-control",
+                    rows = "3"
+                })
+
+            </div>
+
+            <button class="btn btn-primary">
+                Actualizar
+            </button>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+                Volver
+            </a>
+        }
+
+    </div>
+
+</div>

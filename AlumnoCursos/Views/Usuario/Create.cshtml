@@ -1,0 +1,181 @@
+﻿@model BibliotecaElSaber.Models.Usuario
+
+@{
+    ViewBag.Title = "Nuevo Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        <h3>Registrar Usuario</h3>
+    </div>
+
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Código</label>
+                    @Html.TextBoxFor(x => x.Codigo,
+                    new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Nombres</label>
+                    @Html.TextBoxFor(x => x.Nombres,
+                    new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Apellidos</label>
+                    @Html.TextBoxFor(x => x.Apellidos,
+                    new { @class = "form-control", required = "required" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <label>Correo</label>
+                    @Html.TextBoxFor(x => x.Correo,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "email",
+                        required = "required"
+                    })
+                </div>
+
+                <div class="col-md-6">
+                    <label>Teléfono</label>
+                    @Html.TextBoxFor(x => x.Telefono,
+                    new { @class = "form-control" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Carrera</label>
+                    @Html.TextBoxFor(x => x.Carrera,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Ciclo</label>
+
+                    <select name="Ciclo"
+                            class="form-control">
+
+                        <option value="">Seleccione</option>
+
+                        <option value="I">I</option>
+                        <option value="II">II</option>
+                        <option value="III">III</option>
+                        <option value="IV">IV</option>
+                        <option value="V">V</option>
+                        <option value="VI">VI</option>
+                        <option value="VII">VII</option>
+                        <option value="VIII">VIII</option>
+                        <option value="IX">IX</option>
+                        <option value="X">X</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Rol</label>
+
+                    <select name="IdRol"
+                            class="form-control">
+
+                        <option value="1">
+                            Administrador
+                        </option>
+
+                        <option value="2">
+                            Bibliotecario
+                        </option>
+
+                        <option value="3" selected>
+                            Estudiante
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label>Estado</label>
+
+                    <select name="Estado"
+                            class="form-control">
+
+                        <option value="Activo" selected>
+                            Activo
+                        </option>
+
+                        <option value="Suspendido">
+                            Suspendido
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label>Contraseña</label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="123456"
+                           readonly />
+
+                    <small class="text-muted">
+                        Se registrará con contraseña por defecto: 123456
+                    </small>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                Guardar Usuario
+
+            </button>
+
+            <a href="@Url.Action("Index","Usuario")"
+               class="btn btn-secondary">
+
+                Volver
+
+            </a>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,63 @@
+﻿@model List<BibliotecaElSaber.Models.Multa>
+
+<h2>Multas Registradas</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+        <tr>
+            <th>Código Multa</th>
+            <th>Préstamo</th>
+            <th>Días Retraso</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.CodigoMulta</td>
+                <td>@m.IdPrestamo</td>
+                <td>@m.DiasRetraso días</td>
+                <td>S/ @m.Monto</td>
+
+                <td>
+                    @if (m.Estado == "Pendiente")
+                    {
+                        <span style="color:red;font-weight:bold;">Pendiente</span>
+                    }
+                    else
+                    {
+                        <span style="color:green;font-weight:bold;">Pagado</span>
+                    }
+                </td>
+
+                <td>@m.Fecha</td>
+
+                <td>
+                    @if (m.Estado == "Pendiente")
+                    {
+                        using (Html.BeginForm("Pagar", "Multa", FormMethod.Post))
+                        {
+                            @Html.Hidden("id", m.IdMulta)
+
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Pagar
+                            </button>
+                        }
+                    }
+                    else
+                    {
+                        <span>✔ Cancelada</span>
+                    }
+                </td>
+
+            </tr>
+        }
+    </tbody>
+
+</table>

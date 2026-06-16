@@ -1,0 +1,71 @@
+﻿@model BibliotecaElSaber.Models.Categoria
+
+@{
+    ViewBag.Title = "Editar Categoría";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h3>Editar Categoría</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(m => m.IdCategoria)
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Nombre
+
+                </label>
+
+                @Html.TextBoxFor(
+                    m => m.Nombre,
+                    new { @class = "form-control" })
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Descripción
+
+                </label>
+
+                @Html.TextAreaFor(
+                    m => m.Descripcion,
+                    new
+                    {
+                        @class = "form-control",
+                        rows = 4
+                    })
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                Actualizar
+
+            </button>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+
+                Volver
+
+            </a>
+        }
+
+    </div>
+
+</div>

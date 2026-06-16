@@ -1,0 +1,88 @@
+﻿@model List<BibliotecaElSaber.Models.Libro>
+
+@{
+    ViewBag.Title = "Libros";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h3>Gestión de Libros</h3>
+    </div>
+
+    <div class="card-body">
+
+        <a href="@Url.Action("Create","Libro")"
+           class="btn btn-success mb-3">
+
+            Nuevo Libro
+
+        </a>
+
+        <table class="table table-bordered table-striped">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Código</th>
+                    <th>ISBN</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Editorial</th>
+                    <th>Año</th>
+                    <th>Disponibles</th>
+                    <th>Categoría</th>
+                    <th width="180">Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.IdLibro</td>
+                        <td>@item.Codigo</td>
+                        <td>@item.ISBN</td>
+                        <td>@item.Titulo</td>
+                        <td>@item.Autor</td>
+                        <td>@item.Editorial</td>
+                        <td>@item.AnioPublicacion</td>
+                        <td>@item.EjemplaresDisponibles</td>
+                        <td>@item.NombreCategoria</td>
+
+                        <td>
+
+                            <a href="@Url.Action("Edit","Libro",
+                            new { id = item.IdLibro })"
+                               class="btn btn-warning btn-sm">
+
+                                Editar
+
+                            </a>
+
+                            <a href="@Url.Action("Delete","Libro",
+                            new { id = item.IdLibro })"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar libro?')">
+
+                                Eliminar
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

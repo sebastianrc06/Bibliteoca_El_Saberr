@@ -1,0 +1,141 @@
+﻿@model BibliotecaElSaber.Models.Libro
+
+@{
+    ViewBag.Title = "Nuevo Libro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h3>Registrar Libro</h3>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            Total categorías: @ViewBag.TotalCategorias
+        </p>
+
+        @using (Html.BeginForm())
+        {
+            <div class="row">
+
+                <div class="col-md-4">
+                    <label>Código</label>
+                    @Html.TextBoxFor(m => m.Codigo,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>ISBN</label>
+                    @Html.TextBoxFor(m => m.ISBN,
+                    new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Año Publicación</label>
+                    @Html.TextBoxFor(m => m.AnioPublicacion,
+                    new { @class = "form-control" })
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="mb-3">
+
+                <label>Título</label>
+
+                @Html.TextBoxFor(m => m.Titulo,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Autor</label>
+
+                @Html.TextBoxFor(m => m.Autor,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Editorial</label>
+
+                @Html.TextBoxFor(m => m.Editorial,
+                new { @class = "form-control" })
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <label>Ejemplares Totales</label>
+
+                    @Html.TextBoxFor(m => m.EjemplaresTotales,
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Ejemplares Disponibles</label>
+
+                    @Html.TextBoxFor(m => m.EjemplaresDisponibles,
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Categoría</label>
+
+                    <select name="IdCategoria"
+                            class="form-control">
+
+                        @if (ViewBag.Categorias != null)
+                        {
+                            foreach (BibliotecaElSaber.Models.Categoria c in ViewBag.Categorias)
+                            {
+                                <option value="@c.IdCategoria">
+                                    @c.Nombre
+                                </option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">
+                                No existen categorías
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                Guardar
+
+            </button>
+
+            <a href="@Url.Action("Index","Libro")"
+               class="btn btn-secondary">
+
+                Volver
+
+            </a>
+        }
+
+    </div>
+
+</div>
